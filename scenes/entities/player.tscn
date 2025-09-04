@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://cn4hwk0xe183l"]
+
+[ext_resource type="Script" uid="uid://c23qhlmne4g6r" path="res://scenes/entities/player.gd" id="1_08t41"]
+[ext_resource type="PackedScene" uid="uid://x7qcnnmknpml" path="res://scenes/entities/camera.tscn" id="1_ucweq"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0qees"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0qees"]
+radius = 4.289
+height = 18.8302
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_08t41")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 12.1576, 0)
+mesh = SubResource("CapsuleMesh_0qees")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.368326, 11.8786, 0.106694)
+shape = SubResource("CapsuleShape3D_0qees")
+
+[node name="Camera" parent="." instance=ExtResource("1_ucweq")]
+transform = Transform3D(1, 0, 0, 0, 0.99993, 0.0117981, 0, -0.0117981, 0.99993, 4.76837e-07, 15.7531, -0.170383)
