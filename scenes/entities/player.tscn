@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://cn4hwk0xe183l"]
+[gd_scene load_steps=6 format=3 uid="uid://cn4hwk0xe183l"]
 
 [ext_resource type="Script" uid="uid://c23qhlmne4g6r" path="res://scenes/entities/player.gd" id="1_08t41"]
 [ext_resource type="PackedScene" uid="uid://x7qcnnmknpml" path="res://scenes/entities/camera.tscn" id="1_ucweq"]
+[ext_resource type="PackedScene" uid="uid://cynsbum4roxm5" path="res://scenes/entities/player/goddette_skin.tscn" id="3_1ie0h"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_0qees"]
 
@@ -14,11 +15,17 @@ script = ExtResource("1_08t41")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 12.1576, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_0qees")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.368326, 11.8786, 0.106694)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.028074, 9.44263, 0.710084)
 shape = SubResource("CapsuleShape3D_0qees")
 
 [node name="Camera" parent="." instance=ExtResource("1_ucweq")]
-transform = Transform3D(1, 0, 0, 0, 0.99993, 0.0117981, 0, -0.0117981, 0.99993, 4.76837e-07, 15.7531, -0.170383)
+transform = Transform3D(1, 0, 0, 0, 0.939692, 0.34202, 0, -0.34202, 0.939692, 0, 20, -0.17)
+max_limit_x = 0.3
+min_limit_x = 0.6
+
+[node name="GoddetteSkin" parent="." instance=ExtResource("3_1ie0h")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)

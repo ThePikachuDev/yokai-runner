@@ -1,0 +1,103 @@
+[gd_scene load_steps=21 format=3 uid="uid://cynsbum4roxm5"]
+
+[ext_resource type="PackedScene" uid="uid://bctcp65yp8t3f" path="res://graphics/characters/godette/godette.glb" id="1_4nmyk"]
+[ext_resource type="Script" uid="uid://dnoy4x3f71x4d" path="res://scenes/entities/player/goddette_skin.gd" id="2_3pj18"]
+[ext_resource type="PackedScene" uid="uid://cp757r6txb0j6" path="res://graphics/weapons/sword_1handed.gltf" id="3_dtrvv"]
+[ext_resource type="Texture2D" uid="uid://cbf5176yt1e2d" path="res://graphics/weapons/barbarian_texture.png" id="4_0wea3"]
+[ext_resource type="PackedScene" uid="uid://dydnnq3ww2uyk" path="res://graphics/weapons/shield.gltf.glb" id="5_70tcu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_70tcu"]
+albedo_texture = ExtResource("4_0wea3")
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_70tcu"]
+animation = &"1H_Melee_Attack_Chop"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3pj18"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dtrvv"]
+animation = &"Jump_Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0wea3"]
+animation = &"Running_A"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_70tcu"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4xx7b"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f1fkw"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_msn2y"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_still"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4xqyg"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3pj18"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_lisuc"]
+states/Idle/node = SubResource("AnimationNodeAnimation_3pj18")
+states/Idle/position = Vector2(404.5, 101.25)
+states/Jump_Idle/node = SubResource("AnimationNodeAnimation_dtrvv")
+states/Jump_Idle/position = Vector2(503, 214.5)
+states/Running_A/node = SubResource("AnimationNodeAnimation_0wea3")
+states/Running_A/position = Vector2(617, 99.0625)
+transitions = ["Idle", "Running_A", SubResource("AnimationNodeStateMachineTransition_70tcu"), "Running_A", "Idle", SubResource("AnimationNodeStateMachineTransition_4xx7b"), "Running_A", "Jump_Idle", SubResource("AnimationNodeStateMachineTransition_f1fkw"), "Jump_Idle", "Running_A", SubResource("AnimationNodeStateMachineTransition_msn2y"), "Idle", "Jump_Idle", SubResource("AnimationNodeStateMachineTransition_still"), "Jump_Idle", "Idle", SubResource("AnimationNodeStateMachineTransition_4xqyg"), "Start", "Idle", SubResource("AnimationNodeStateMachineTransition_3pj18")]
+graph_offset = Vector2(31, 30)
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_4xx7b"]
+filter_enabled = true
+filters = ["Rig/Skeleton3D:chest", "Rig/Skeleton3D:hand.l", "Rig/Skeleton3D:hand.r", "Rig/Skeleton3D:handslot.l", "Rig/Skeleton3D:handslot.r", "Rig/Skeleton3D:head", "Rig/Skeleton3D:hips", "Rig/Skeleton3D:lowerarm.l", "Rig/Skeleton3D:lowerarm.r", "Rig/Skeleton3D:root", "Rig/Skeleton3D:spine", "Rig/Skeleton3D:upperarm.l", "Rig/Skeleton3D:upperarm.r", "Rig/Skeleton3D:wrist.l", "Rig/Skeleton3D:wrist.r"]
+fadein_time = 0.2
+fadeout_time = 0.2
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_mpivl"]
+graph_offset = Vector2(-334.96, 50.25)
+nodes/AttackAnimation/node = SubResource("AnimationNodeAnimation_70tcu")
+nodes/AttackAnimation/position = Vector2(-190, 450)
+nodes/MoveStateMachine/node = SubResource("AnimationNodeStateMachine_lisuc")
+nodes/MoveStateMachine/position = Vector2(-170, 140)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_4xx7b")
+nodes/OneShot/position = Vector2(160, 250)
+nodes/output/position = Vector2(450, 170)
+node_connections = [&"OneShot", 0, &"MoveStateMachine", &"OneShot", 1, &"AttackAnimation", &"output", 0, &"OneShot"]
+
+[node name="GoddetteSkin" instance=ExtResource("1_4nmyk")]
+script = ExtResource("2_3pj18")
+
+[node name="RightHandSlot" type="BoneAttachment3D" parent="Rig/Skeleton3D" index="6"]
+transform = Transform3D(-0.999999, 4.68393e-07, 4.5731e-07, 3.978e-07, -5.88753e-07, 0.999999, 3.97616e-07, 0.999999, 5.35882e-07, -0.883132, 1.04926, -7.27595e-07)
+bone_name = "handslot.r"
+bone_idx = 13
+
+[node name="sword_1handed2" parent="Rig/Skeleton3D/RightHandSlot" index="0" instance=ExtResource("3_dtrvv")]
+
+[node name="sword_1handed" parent="Rig/Skeleton3D/RightHandSlot/sword_1handed2" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_70tcu")
+
+[node name="LeftHandSlot" type="BoneAttachment3D" parent="Rig/Skeleton3D" index="7"]
+transform = Transform3D(-0.999999, -3.97612e-07, -3.67903e-07, -4.65843e-07, -5.30967e-07, 0.999999, -4.75847e-07, 0.999999, 6.23449e-07, 0.883132, 1.04926, -6.8115e-07)
+bone_name = "handslot.l"
+bone_idx = 8
+
+[node name="shield_gltf" parent="Rig/Skeleton3D/LeftHandSlot" index="0" instance=ExtResource("5_70tcu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.15)
+
+[node name="AnimationPlayer" parent="." index="1"]
+autoplay = "Idle_B"
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2"]
+tree_root = SubResource("AnimationNodeBlendTree_mpivl")
+anim_player = NodePath("../AnimationPlayer")
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0
+
+[editable path="Rig/Skeleton3D/RightHandSlot/sword_1handed2"]

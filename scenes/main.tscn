@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b6gdhxbo5hqwk"]
+[gd_scene load_steps=12 format=3 uid="uid://b6gdhxbo5hqwk"]
 
 [ext_resource type="PackedScene" uid="uid://cn4hwk0xe183l" path="res://scenes/entities/player.tscn" id="1_o5qli"]
 
@@ -18,20 +18,26 @@ tonemap_mode = 2
 glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o5qli"]
-size = Vector3(300, 10, 300)
+size = Vector3(500, 10, 500)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o5qli"]
 albedo_color = Color(0, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_0wfyh"]
 material = SubResource("StandardMaterial3D_o5qli")
-size = Vector3(300, 10, 300)
+size = Vector3(500, 10, 500)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0wfyh"]
 size = Vector3(50, 20, 50)
 
 [sub_resource type="BoxMesh" id="BoxMesh_o5qli"]
 size = Vector3(50, 20, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
+albedo_color = Color(0.231475, 0.629865, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sugp2"]
+size = Vector3(10, 50, 100)
 
 [node name="Main" type="Node3D"]
 
@@ -46,17 +52,17 @@ shadow_enabled = true
 [node name="Entities" type="Node3D" parent="."]
 
 [node name="player" parent="Entities" instance=ExtResource("1_o5qli")]
-transform = Transform3D(1.011, 0, 0, 0, 1, 0, 0, 0, 1.011, 0, -2.94975, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.94975, 0)
 
 [node name="Enviornment" type="Node3D" parent="."]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Enviornment"]
+[node name="ground" type="StaticBody3D" parent="Enviornment"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviornment/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviornment/ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.36276, 0)
 shape = SubResource("BoxShape3D_o5qli")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviornment/StaticBody3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviornment/ground"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.57306, 0)
 mesh = SubResource("BoxMesh_0wfyh")
 skeleton = NodePath("../..")
@@ -72,3 +78,14 @@ shape = SubResource("BoxShape3D_0wfyh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128.088, -2.64281, 0)
 mesh = SubResource("BoxMesh_o5qli")
 skeleton = NodePath("../../..")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="Enviornment"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Enviornment/StaticBody3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.3021, 23.3343, 20.0561)
+material_override = SubResource("StandardMaterial3D_0wfyh")
+size = Vector3(10, 50, 100)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enviornment/StaticBody3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.2503, 23.3629, 20.0936)
+shape = SubResource("BoxShape3D_sugp2")

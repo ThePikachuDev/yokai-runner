@@ -1,10 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://x7qcnnmknpml"]
+[gd_scene load_steps=3 format=3 uid="uid://x7qcnnmknpml"]
 
 [ext_resource type="Script" uid="uid://b4uori5as1ls2" path="res://scenes/entities/camera.gd" id="1_8li4g"]
 
-[node name="Camera" type="Node3D"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_8li4g"]
+
+[node name="Camera" type="SpringArm3D"]
+shape = SubResource("SphereShape3D_8li4g")
+spring_length = 20.0
 script = ExtResource("1_8li4g")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.6672, 18.5771)
-fov = 101.645
+current = true
+fov = 114.87
